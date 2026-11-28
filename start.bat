@@ -1,0 +1,6 @@
+@echo off
+setlocal
+echo Checking Java...
+java -version >nul 2>&1 || (echo Java 17+ is required.& exit /b 1)
+echo Checking Maven Wrapper...
+if exist mvnw.cmd (call mvnw.cmd spring-boot:run) else (call c:\Tools\apache-maven-3.9.11\bin\mvn.cmd spring-boot:run)
