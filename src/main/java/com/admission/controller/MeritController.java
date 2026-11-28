@@ -20,6 +20,7 @@ public class MeritController {
  @Transactional
  public String generate(@RequestParam Long courseId){
   merit.deleteByCourseId(courseId);Course course=courses.findById(courseId).orElseThrow();
+ merit.flush();
   List<MeritListEntry> entries=new ArrayList<>();
   for(Application app:applications.findByCourseId(courseId)){
    if(app.getStatus()==ApplicationStatus.REJECTED||Boolean.FALSE.equals(app.getEligible()))continue;
